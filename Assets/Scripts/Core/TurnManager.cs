@@ -10,12 +10,15 @@ public class TurnManager : MonoBehaviour
 
     [Header("Configuración")]
     [SerializeField] private List<Player> players = new List<Player>();
+    [SerializeField] private Dice dice = new Dice();
 
     private int currentIndex = 0;
     private bool isReversed = false;
 
     public Player CurrentPlayer => players[currentIndex];
-    public int CurrentRound {get; private set;} = 1;
+    public int CurrentRound { get; private set; } = 1;
+    public int LastRoll     { get; private set; } = 0;
+    public int RollId       { get; private set; } = 0;
 
     void Awake()
     {
@@ -49,10 +52,11 @@ public class TurnManager : MonoBehaviour
 
     IEnumerator PlayerTurn(Player player)
     {
-        // Por ahora simulamos que el turno dura 2 segundos
-        // Acá va a ir: tirar número → elegir planeta → sacar carta
-        Debug.Log(player.characterName + " está jugando...");
-        yield return new WaitForSeconds(2f);
+        int roll = dice.Roll();
+        LastRoll = roll;
+        RollId++;
+        Debug.Log(player.characterName + " tiró el dado: " + roll);
+        yield return new WaitForSeconds(1f);
         Debug.Log(player.characterName + " terminó su turno.");
     }
 
