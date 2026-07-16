@@ -23,16 +23,18 @@ public class Player : MonoBehaviour
 
     public void ModifyStat(StatType type, int delta)
     {
+        int oldVal = stats.Get(type);
         stats.Modify(type, delta);
         Debug.Log(characterName + " → " + type + " cambió en " + delta);
-    
+        GameEvents.FireStatChanged(this, type, oldVal, stats.Get(type));
     }
-    
+
     public void ModifyResources(int delta)
     {
+        int oldVal = resources;
         resources = Mathf.Max(0, resources + delta);
         Debug.Log(characterName + " → Recursos: " + resources);
-
+        GameEvents.FireResourcesChanged(this, oldVal, resources);
     }
 
     public bool CheckWinCondition(int requiredResources)

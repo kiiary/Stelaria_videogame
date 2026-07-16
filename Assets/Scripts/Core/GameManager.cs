@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [Header("Jugadores")]
-    [SerializeField] private List<Player> players = new List<Player>();
+    public List<Player> players = new List<Player>();
 
     public int  TotalPlayers  => players.Count;
     public bool GameStarted   { get; private set; }
@@ -31,11 +31,12 @@ public class GameManager : MonoBehaviour
     {
         GameStarted = true;
         Debug.Log("=== STELARIA INICIADO ===");
+        GameEvents.FireGameStarted(players.AsReadOnly());
 
         foreach (Player p in players)
         {
-            Debug.Log(p.characterName + " | HP: " + p.stats.health + 
-                      " | INT: "  + p.stats.intelligence + 
+            Debug.Log(p.characterName + " | HP: " + p.stats.health +
+                      " | INT: "  + p.stats.intelligence +
                       " | HUM: "  + p.stats.humanity);
         }
     }
